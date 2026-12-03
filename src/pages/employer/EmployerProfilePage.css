@@ -1,0 +1,88 @@
+
+.company-edit-form {
+  width: 100%;
+  margin-top: 20px;
+  padding: 22px;
+  border: 1px solid #dbe4f0;
+  border-radius: 16px;
+  background: #f8fbff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.company-edit-form h3 {
+  margin: 0 0 12px;
+  color: #172554;
+  font-size: 20px;
+}
+
+.company-edit-form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.company-edit-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: white;
+  color: #1e293b;
+  font-size: 15px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.company-edit-form input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.company-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.company-edit-actions button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.company-edit-actions button:last-child {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.company-edit-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.profile-edit-action {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .company-edit-form {
+    padding: 16px;
+  }
+
+  .company-edit-actions {
+    flex-direction: column;
+  }
+
+  .company-edit-actions button {
+    width: 100%;
+  }
+}
