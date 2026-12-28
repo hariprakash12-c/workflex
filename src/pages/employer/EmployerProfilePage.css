@@ -1,19 +1,42 @@
 
+/* Company Profile Page */
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.profile-main-card {
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.profile-edit-action {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* Edit Form */
 .company-edit-form {
   width: 100%;
-  margin-top: 20px;
-  padding: 22px;
+  margin: 10px 0 24px;
+  padding: 24px;
   border: 1px solid #dbe4f0;
-  border-radius: 16px;
-  background: #f8fbff;
+  border-radius: 18px;
+  background: #f8faff;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  text-align: left;
   box-sizing: border-box;
 }
 
 .company-edit-form h3 {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   color: #172554;
   font-size: 20px;
 }
@@ -26,19 +49,20 @@
 
 .company-edit-form input {
   width: 100%;
-  padding: 12px 14px;
+  padding: 13px 15px;
   border: 1px solid #cbd5e1;
-  border-radius: 9px;
-  background: white;
+  border-radius: 10px;
+  background: #fff;
   color: #1e293b;
   font-size: 15px;
   outline: none;
   box-sizing: border-box;
+  transition: 0.2s ease;
 }
 
 .company-edit-form input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
 }
 
 .company-edit-actions {
@@ -49,13 +73,19 @@
 }
 
 .company-edit-actions button {
-  padding: 11px 20px;
+  padding: 12px 22px;
   border: none;
-  border-radius: 9px;
-  background: #2563eb;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #315ee7, #7048d8);
   color: white;
   font-weight: 600;
   cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.company-edit-actions button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(49, 94, 231, 0.2);
 }
 
 .company-edit-actions button:last-child {
@@ -63,27 +93,20 @@
   color: #334155;
 }
 
-.company-edit-actions button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.profile-edit-action {
-  display: flex;
-  justify-content: flex-end;
-  width: 100%;
-}
-
-/* Company profile photo */
+/* Profile Photo */
 .profile-avatar {
-  width: 100px;
-  height: 100px;
+  width: 116px;
+  height: 116px;
   border-radius: 50%;
   overflow: hidden;
-  margin: 15px auto;
+  margin: 18px auto;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: linear-gradient(135deg, #e0e7ff, #ede9fe);
+  color: #4f46e5;
+  border: 4px solid white;
+  box-shadow: 0 4px 18px rgba(30, 41, 59, 0.12);
 }
 
 .profile-avatar img {
@@ -92,7 +115,38 @@
   object-fit: cover;
 }
 
-/* Company photo upload */
+.profile-main-card > h2 {
+  margin: 12px 0 6px;
+  color: #172554;
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+
+.profile-role {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.profile-location,
+.profile-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 14px 0;
+  color: #475569;
+}
+
+.profile-rating {
+  color: #d97706;
+}
+
+.profile-rating strong {
+  color: #172554;
+  font-size: 19px;
+}
+
+/* Photo Upload */
 .company-photo-upload {
   display: flex;
   flex-direction: column;
@@ -101,26 +155,34 @@
   margin: 18px 0;
 }
 
-.company-photo-upload input[type="file"] {
-  max-width: 100%;
-  padding: 10px;
-  border: 1px solid var(--border);
+.change-company-photo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border: 1px solid #c7d2fe;
   border-radius: 10px;
-  background: white;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.change-company-photo:hover {
+  background: #e0e7ff;
 }
 
 .company-photo-upload button {
-  padding: 10px 22px;
+  padding: 11px 22px;
   border: none;
-  border-radius: 9px;
-  background: #315ee7;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #315ee7, #7048d8);
   color: white;
   font-weight: 600;
   cursor: pointer;
-}
-
-.company-photo-upload button:hover {
-  background: #244bc2;
 }
 
 .company-photo-upload button:disabled {
@@ -128,71 +190,90 @@
   cursor: not-allowed;
 }
 
-/* OTP verification section */
-.otp-verification {
+/* Phone Verification */
+.phone-verification-section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 13px;
   width: 100%;
-  margin-top: 12px;
-}
-
-.otp-verification input {
-  width: 100%;
-  max-width: 280px;
-  padding: 13px 16px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  background: #fff;
-  color: #172554;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 5px;
-  text-align: center;
-  outline: none;
+  margin: 8px 0 18px;
+  padding: 18px;
+  background: #f1f5ff;
+  border: 1px solid #dbe5ff;
+  border-radius: 12px;
   box-sizing: border-box;
 }
 
-.otp-verification input:focus {
-  border-color: #315ee7;
-  box-shadow: 0 0 0 3px rgba(49, 94, 231, 0.12);
+.phone-verification-section .otp-input {
+  width: 100%;
+  max-width: 320px;
+  height: 48px;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: white;
+  color: #172554;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-align: center;
+  box-sizing: border-box;
 }
 
-.otp-verification button {
+.phone-verification-section button {
   min-height: 42px;
   padding: 11px 20px;
   border: none;
   border-radius: 9px;
-  background: #315ee7;
-  color: #fff;
+  color: white;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.otp-verification button:hover:not(:disabled) {
-  background: #244bc2;
-  transform: translateY(-1px);
+.phone-verification-section .send-otp-btn {
+  background: #315ee7;
 }
 
-.otp-verification button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.otp-verification .verify-otp-btn {
+.phone-verification-section .verify-otp-btn {
   background: #15803d;
 }
 
-.otp-verification .verify-otp-btn:hover:not(:disabled) {
-  background: #166534;
+.phone-verification-section button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
-.otp-verification .otp-success {
-  color: #15803d;
-  font-size: 14px;
-  font-weight: 600;
+/* Trust Card */
+.profile-trust-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+  color: #315ee7;
+  text-align: left;
+}
+
+.profile-trust-card strong {
+  color: #172554;
+}
+
+.profile-trust-card p {
+  margin: 7px 0 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
@@ -208,96 +289,6 @@
     width: 100%;
   }
 
-  .otp-verification input {
-    max-width: 100%;
-  }
-
-  .otp-verification button {
-    width: 100%;
-  }
-}
-
-/* Phone OTP verification layout */
-.phone-verification-section {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  width: 100%;
-  margin: 8px 0 18px;
-  padding: 18px;
-  background: #f1f5ff;
-  border: 1px solid #dbe5ff;
-  border-radius: 12px;
-  box-sizing: border-box;
-}
-
-.phone-verification-section label {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: #334155;
-}
-
-.phone-verification-section .send-otp-btn,
-.phone-verification-section .verify-otp-btn {
-  min-width: 135px;
-  padding: 11px 20px;
-  border: none;
-  border-radius: 9px;
-  color: white;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.phone-verification-section .send-otp-btn {
-  background: #315ee7;
-}
-
-.phone-verification-section .send-otp-btn:hover {
-  background: #244bc2;
-}
-
-.phone-verification-section .verify-otp-btn {
-  background: #15803d;
-}
-
-.phone-verification-section .verify-otp-btn:hover {
-  background: #166534;
-}
-
-/* OTP receiving input */
-.phone-verification-section .otp-input {
-  width: 100%;
-  max-width: 320px;
-  height: 50px;
-  padding: 12px 16px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  background: #ffffff;
-  color: #172554;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-align: center;
-  box-sizing: border-box;
-  outline: none;
-  transition: 0.2s ease;
-}
-
-.phone-verification-section .otp-input:focus {
-  border-color: #315ee7;
-  box-shadow: 0 0 0 4px rgba(49, 94, 231, 0.12);
-}
-
-.phone-verification-section button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-@media (max-width: 600px) {
   .phone-verification-section {
     padding: 14px;
   }
@@ -308,5 +299,45 @@
 
   .phone-verification-section button {
     width: 100%;
+  }
+
+  .profile-main-card > h2 {
+    font-size: 21px;
+  }
+}
+.profile-layout > .dashboard-section:not(.profile-main-card) {
+  padding: 28px;
+}
+/* Company Overview Statistics */
+.profile-layout > .dashboard-section:not(.profile-main-card) .dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+  margin-top: 22px;
+}
+
+.profile-layout > .dashboard-section:not(.profile-main-card) .dashboard-stat-card {
+  min-width: 0;
+  padding: 18px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+.profile-layout > .dashboard-section:not(.profile-main-card) .dashboard-stat-card strong {
+  font-size: 23px;
+}
+
+.profile-layout > .dashboard-section:not(.profile-main-card) .dashboard-stat-card span {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .profile-layout > .dashboard-section:not(.profile-main-card) .dashboard-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 }

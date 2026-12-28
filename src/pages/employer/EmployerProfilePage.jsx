@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 function EmployerProfilePage() {
   const navigate = useNavigate();
   const { currentUser, setCurrentUser } = useAuth();
@@ -292,7 +293,7 @@ if (newPhone !== originalPhone && !phoneVerified) {
 
   try {
     const response = await fetch(
-      `/api/users/${employerId}/profile`,
+  `${API_URL}/users/${employerId}/profile`,
       {
         method: "PUT",
         headers: {
