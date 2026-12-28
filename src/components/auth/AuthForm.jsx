@@ -7,6 +7,7 @@ function AuthForm({ mode = "login", onSubmit }) {
   const isLogin = mode === "login";
 
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -24,30 +25,36 @@ function AuthForm({ mode = "login", onSubmit }) {
     setError("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
     const email = formData.email.trim().toLowerCase();
 
-  const isAdminEmail = email === "admin@workflex.com";
-const isGmail = /^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email);
+    const isAdminEmail = email === "admin@workflex.com";
+    const isGmail = /^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email);
 
-if (!isGmail && !(isLogin && isAdminEmail)) {
-  setError("Please enter a valid Gmail address.");
-  return;
-}
+    if (!isGmail && !(isLogin && isAdminEmail)) {
+      setError("Please enter a valid Gmail address.");
+      return;
+    }
 
     if (!formData.password) {
       setError("Please enter your password.");
       return;
     }
 
-    if (onSubmit) {
-      onSubmit({
+    if (!onSubmit || isLoading) return;
+
+    try {
+      setIsLoading(true);
+
+      await onSubmit({
         email,
         password: formData.password,
       });
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -68,6 +75,7 @@ if (!isGmail && !(isLogin && isAdminEmail)) {
             onChange={handleChange}
             autoComplete="username"
             required
+            disabled={isLoading}
           />
         </div>
       </div>
@@ -87,15 +95,15 @@ if (!isGmail && !(isLogin && isAdminEmail)) {
             onChange={handleChange}
             autoComplete="current-password"
             required
+            disabled={isLoading}
           />
 
           <button
             type="button"
             className="password-toggle"
             onClick={() => setShowPassword((previous) => !previous)}
-            aria-label={
-              showPassword ? "Hide password" : "Show password"
-            }
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            disabled={isLoading}
           >
             {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
           </button>
@@ -110,8 +118,14 @@ if (!isGmail && !(isLogin && isAdminEmail)) {
         </div>
       )}
 
-      <button type="submit" className="auth-submit">
-        {isLogin ? "Sign In" : "Create Account"}
+      <button
+        type="submit"
+        className="auth-submit"
+        disabled={isLoading}
+      >
+        {isLoading
+          ? (isLogin ? "Signing in..." : "Creating account...")
+          : (isLogin ? "Sign In" : "Create Account")}
       </button>
     </form>
   );
