@@ -53,7 +53,7 @@ function ResetPassword() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/reset-password",
+        "https://workflex-lpv2.onrender.com/api/auth/reset-password",
         {
           method: "POST",
           headers: {

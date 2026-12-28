@@ -2,7 +2,7 @@
 export const APP_NAME = "WorkFlex";
 
 export const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL || "https://workflex-lpv2.onrender.com/api";
 
 export const USER_ROLES = {
   WORKER: "worker",

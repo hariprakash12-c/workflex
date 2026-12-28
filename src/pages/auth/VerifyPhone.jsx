@@ -29,7 +29,7 @@ function VerifyPhone() {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/auth/send-phone-otp",
+          "https://workflex-lpv2.onrender.com/api/auth/send-phone-otp",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -92,7 +92,7 @@ function VerifyPhone() {
 
     try {
       const verifyResponse = await fetch(
-        "http://localhost:5000/api/auth/verify-phone-otp",
+        "https://workflex-lpv2.onrender.com/api/auth/verify-phone-otp",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -110,7 +110,7 @@ function VerifyPhone() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/register",
+        "https://workflex-lpv2.onrender.com/api/auth/register",
         {
           method: "POST",
           headers: {
@@ -156,7 +156,7 @@ function VerifyPhone() {
     setError("");
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/send-phone-otp",
+        "https://workflex-lpv2.onrender.com/api/auth/send-phone-otp",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

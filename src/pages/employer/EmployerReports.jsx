@@ -8,7 +8,7 @@ import {
   IndianRupee,
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://workflex-lpv2.onrender.com/api";
 
 function EmployerReports() {
   const [reports, setReports] = useState([]);

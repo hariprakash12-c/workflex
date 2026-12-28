@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api/ai/chat";
+const API_URL = "https://workflex-lpv2.onrender.com/api/ai/chat";
 
 /**
  * Send a message to WorkFlex Gemini AI.

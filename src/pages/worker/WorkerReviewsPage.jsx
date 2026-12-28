@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Star, User, MessageSquare, LoaderCircle } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://workflex-lpv2.onrender.com/api";
 
 function WorkerReviewsPage() {
   const [reviews, setReviews] = useState([]);

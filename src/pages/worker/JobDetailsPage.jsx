@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://workflex-lpv2.onrender.com/api";
 
 function JobDetailsPage() {
   const navigate = useNavigate();

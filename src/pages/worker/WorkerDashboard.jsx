@@ -22,7 +22,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import NotificationBell from "../../components/common/NotificationBell";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://workflex-lpv2.onrender.com/api";
 
 function WorkerDashboard() {
   const { currentUser, logout } = useAuth();

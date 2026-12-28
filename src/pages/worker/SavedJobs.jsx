@@ -10,7 +10,7 @@ import {
   Trash2,
 } from "lucide-react";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://workflex-lpv2.onrender.com/api";
 
 const getJobId = (job) => String(job?._id || job?.id || "");
 

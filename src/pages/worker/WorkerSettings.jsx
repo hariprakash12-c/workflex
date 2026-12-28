@@ -122,7 +122,7 @@ const [phoneOtpError, setPhoneOtpError] = useState("");
       const token = localStorage.getItem("workflex_token");
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/users/change-password`,
+        `${import.meta.env.VITE_API_URL || "https://workflex-lpv2.onrender.com/api"}/users/change-password`,
         {
           method: "PUT",
           headers: {
@@ -185,7 +185,7 @@ const handleSendPhoneOtp = async () => {
 
   try {
     const response = await fetch(
-      `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/auth/send-phone-otp`,
+      `${import.meta.env.VITE_API_URL || "https://workflex-lpv2.onrender.com/api"}/auth/send-phone-otp`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -225,7 +225,7 @@ const handleVerifyPhoneOtp = async () => {
     const phone = profile.phone.replace(/\D/g, "").slice(-10);
 
     const response = await fetch(
-      `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/auth/verify-phone-otp`,
+      `${import.meta.env.VITE_API_URL || "https://workflex-lpv2.onrender.com/api"}/auth/verify-phone-otp`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -279,7 +279,7 @@ if (newPhone !== oldPhone && phoneOtpVerifiedFor !== newPhone) {
       .filter(Boolean);
 
     const response = await fetch(
-      `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/users/worker-profile`,
+      `${import.meta.env.VITE_API_URL || "https://workflex-lpv2.onrender.com/api"}/users/worker-profile`,
       {
         method: "PUT",
         headers: {

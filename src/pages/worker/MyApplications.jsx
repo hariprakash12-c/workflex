@@ -9,7 +9,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { reportApi } from "../../services/api/reportApi";
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = "https://workflex-lpv2.onrender.com/api";
 
 function MyApplications() {
   const { currentUser } = useAuth();
