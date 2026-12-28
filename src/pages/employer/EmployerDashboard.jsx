@@ -15,6 +15,8 @@ import {
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import NotificationBell from "../../components/common/NotificationBell";
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 function EmployerDashboard() {
   const navigate = useNavigate();
   const { currentUser, logout } = useAuth();
@@ -25,6 +27,8 @@ function EmployerDashboard() {
   const [loading, setLoading] = useState(true);
 
   const employerId = currentUser?._id || currentUser?.id;
+  console.log("Employer ID:", employerId);
+console.log("Current User:", currentUser);
 
   const companyName =
     currentUser?.companyName ||
@@ -40,11 +44,11 @@ function EmployerDashboard() {
       }
 
       try {
-        const endpoints = [
-          `/api/employer/jobs/${employerId}`,
-          `/api/applications/employer/${employerId}`,
-          `/api/reviews/employer/${employerId}`,
-        ];
+       const endpoints = [
+  `${API_URL}/employer/jobs/${employerId}`,
+  `${API_URL}/applications/employer/${employerId}`,
+  `${API_URL}/reviews/employer/${employerId}`,
+];
 
       const token = localStorage.getItem("workflex_token");
 
