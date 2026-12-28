@@ -10,6 +10,8 @@ import {
   Pencil,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 function WorkplacePage() {
   const { currentUser, setCurrentUser } = useAuth();
@@ -32,7 +34,11 @@ function WorkplacePage() {
 
     const loadWorkplaceData = async () => {
       try {
-        const response = await fetch(`/api/users/${employerId}`);
+        const response = await fetch(`${API_URL}/users/${employerId}`, {
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
+});
         const data = await response.json();
 
         if (!response.ok) {
@@ -70,7 +76,7 @@ function WorkplacePage() {
     try {
       setSaving(true);
 
-      const response = await fetch(`/api/users/${employerId}/location`, {
+     const response = await fetch(`${API_URL}/users/${employerId}/location`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -153,7 +159,7 @@ function WorkplacePage() {
         formData.append("photo", file);
 
         const response = await fetch(
-          `/api/users/${employerId}/workplace-photos`,
+          `${API_URL}/users/${employerId}/workplace-photos`,
           {
             method: "POST",
             headers: {
@@ -199,7 +205,7 @@ function WorkplacePage() {
 
     try {
       const response = await fetch(
-        `/api/users/${employerId}/workplace-photos/${photoId}`,
+        `${API_URL}/users/${employerId}/workplace-photos/${photoId}`,
         {
           method: "DELETE",
           headers: {

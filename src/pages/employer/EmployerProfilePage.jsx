@@ -26,6 +26,10 @@ const [profileMessage, setProfileMessage] = useState("");
 const [companyPhoto, setCompanyPhoto] = useState(
   currentUser?.companyPhoto?.url || ""
 );
+
+useEffect(() => {
+  setCompanyPhoto(currentUser?.companyPhoto?.url || "");
+}, [currentUser?.companyPhoto?.url]);
 const [selectedPhoto, setSelectedPhoto] = useState(null);
 const [photoPreview, setPhotoPreview] = useState("");
 const [uploadingPhoto, setUploadingPhoto] = useState(false);
@@ -60,8 +64,8 @@ const [formData, setFormData] = useState({
 
       try {
         const [reviewsResponse, jobsResponse] = await Promise.all([
-          fetch(`/api/reviews/employer/${employerId}`),
-          fetch(`/api/employer/jobs/${employerId}`),
+          fetch(`${API_URL}/reviews/employer/${employerId}`),
+fetch(`${API_URL}/employer/jobs/${employerId}`),
         ]);
 
         if (reviewsResponse.ok) {
@@ -188,7 +192,7 @@ if (!response.ok) {
 
   if (name === "phone") {
     const originalPhone = String(currentUser?.phone || "")
-      .replace(/\D/g, "")
+      .replace(/D/g, "")
       .slice(-10);
 
     const newPhone = value.replace(/\D/g, "").slice(-10);
