@@ -319,9 +319,15 @@ return res.json({
         gmail: user.gmail || user.email,
         email: user.email || user.gmail,
         phone: user.phone,
-        location: user.location,
+phoneVerified: user.phoneVerified === true,
+location: user.location,
         skills: user.skills || [],
         companyType: user.companyType || "",
+        companyPhoto: user.companyPhoto || {
+  url: "",
+  publicId: "",
+},
+profilePhoto: user.profilePhoto?.url || "",
       },
     });
   } catch (error) {

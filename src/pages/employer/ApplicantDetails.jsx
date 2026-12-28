@@ -223,18 +223,19 @@ function ApplicantDetails() {
     }
 
     try {
+
       const response = await fetch(`${API_URL}/worker-reviews`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          jobId: getId(application?.jobId),
-          employerId: currentEmployerId,
-          workerId,
-          rating,
-          comment: comment.trim(),
-        }),
+       body: JSON.stringify({
+  applicationId: getId(application?._id),
+  employerId: currentEmployerId,
+  workerId,
+  rating,
+  comment,
+}),
       });
 
       const data = await response.json();
@@ -291,17 +292,51 @@ function ApplicantDetails() {
         <div className="profile-layout">
           <div className="dashboard-section profile-main-card">
             <div className="profile-avatar">
-              <User size={42} />
-            </div>
+  {(
+    typeof worker?.profilePhoto === "string"
+      ? worker.profilePhoto
+      : worker?.profilePhoto?.url
+  ) ? (
+    <img
+      src={
+        typeof worker.profilePhoto === "string"
+          ? worker.profilePhoto
+          : worker.profilePhoto.url
+      }
+      alt="Worker profile"
+    />
+  ) : (
+    <User size={42} />
+  )}
+</div>
 
             <h2>{workerName}</h2>
 
             <p className="profile-role">{workerSkills}</p>
 
             <div className="profile-location">
-              <MapPin size={16} />
-              {worker?.location || "Location not provided"}
-            </div>
+  <MapPin size={16} />
+  {worker?.location || "Location not provided"}
+</div>
+
+{worker?.location && (
+  <button
+    type="button"
+    className="view-location-btn"
+    onClick={() => {
+      window.open(
+        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+          worker.location
+        )}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    }}
+  >
+    <MapPin size={16} />
+    View Worker Location on Map
+  </button>
+)}
 
             <div className="profile-rating">
               <Star size={17} />

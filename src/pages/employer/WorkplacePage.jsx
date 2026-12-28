@@ -7,6 +7,7 @@ import {
   Building2,
   Trash2,
   Save,
+  Pencil,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
@@ -15,26 +16,46 @@ function WorkplacePage() {
 
   const employerId = currentUser?._id || currentUser?.id;
 
-  const [location, setLocation] = useState(
-    currentUser?.location || ""
+  const [location, setLocation] = useState(currentUser?.location || "");
+  const [isEditingLocation, setIsEditingLocation] = useState(
+    !currentUser?.location
   );
-
-  const [workplacePhotos, setWorkplacePhotos] = useState(() => {
-    try {
-      return JSON.parse(
-        localStorage.getItem("workflex_workplace_photos") || "[]"
-      );
-    } catch {
-      return [];
-    }
-  });
-
+  const [workplacePhotos, setWorkplacePhotos] = useState([]);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
+  const token = localStorage.getItem("workflex_token");
+
+  // Load workplace photos from MongoDB
   useEffect(() => {
-    setLocation(currentUser?.location || "");
-  }, [currentUser?.location]);
+    if (!employerId) return;
 
+    const loadWorkplaceData = async () => {
+      try {
+        const response = await fetch(`/api/users/${employerId}`);
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Unable to load workplace data.");
+        }
+
+        setLocation(data.location || "");
+        setWorkplacePhotos(data.workplacePhotos || []);
+
+        setCurrentUser((previous) => ({
+          ...previous,
+          workplacePhotos: data.workplacePhotos || [],
+          location: data.location || "",
+        }));
+      } catch (error) {
+        console.error("Workplace loading error:", error);
+      }
+    };
+
+    loadWorkplaceData();
+  }, [employerId, setCurrentUser]);
+
+  // Update location
   const saveLocation = async () => {
     if (!employerId) {
       alert("Company account not found. Please login again.");
@@ -49,18 +70,15 @@ function WorkplacePage() {
     try {
       setSaving(true);
 
-      const response = await fetch(
-        `/api/users/${employerId}/location`,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            location: location.trim(),
-          }),
-        }
-      );
+      const response = await fetch(`/api/users/${employerId}/location`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          location: location.trim(),
+        }),
+      });
 
       const data = await response.json();
 
@@ -68,14 +86,12 @@ function WorkplacePage() {
         throw new Error(data.message || "Unable to save location.");
       }
 
-      const updatedUser = {
-        ...currentUser,
+      setCurrentUser((previous) => ({
+        ...previous,
         location: data.location || location.trim(),
-      };
+      }));
 
-      setCurrentUser(updatedUser);
-      localStorage.setItem("workflex_user", JSON.stringify(updatedUser));
-
+      setIsEditingLocation(false);
       alert("Workplace location saved successfully.");
     } catch (error) {
       console.error("Location update error:", error);
@@ -85,6 +101,7 @@ function WorkplacePage() {
     }
   };
 
+  // Open Google Maps
   const openGoogleMaps = () => {
     if (!location.trim()) {
       alert("Please enter your workplace location first.");
@@ -98,6 +115,7 @@ function WorkplacePage() {
     window.open(mapsUrl, "_blank", "noopener,noreferrer");
   };
 
+  // Upload photos to Cloudinary through backend
   const uploadPhotos = async (event) => {
     const files = Array.from(event.target.files || []);
     event.target.value = "";
@@ -112,79 +130,100 @@ function WorkplacePage() {
       alert("Please select image files only.");
     }
 
-    const oversizedFiles = validFiles.filter(
-      (file) => file.size > 2 * 1024 * 1024
-    );
-
-    if (oversizedFiles.length > 0) {
-      alert("Each photo must be smaller than 2 MB.");
-    }
-
     const acceptedFiles = validFiles.filter(
       (file) => file.size <= 2 * 1024 * 1024
     );
 
+    if (acceptedFiles.length !== validFiles.length) {
+      alert("Each photo must be smaller than 2 MB.");
+    }
+
     if (acceptedFiles.length === 0) return;
 
+    if (!token) {
+      alert("Please login again. Authentication token not found.");
+      return;
+    }
+
     try {
-      const newPhotos = await Promise.all(
-        acceptedFiles.map(
-          (file) =>
-            new Promise((resolve, reject) => {
-              const reader = new FileReader();
+      setUploading(true);
 
-              reader.onload = () => {
-                resolve({
-                  id: `${Date.now()}-${file.name}-${Math.random()}`,
-                  name: file.name,
-                  url: reader.result,
-                });
-              };
+      for (const file of acceptedFiles) {
+        const formData = new FormData();
+        formData.append("photo", file);
 
-              reader.onerror = () =>
-                reject(new Error("Unable to read selected photo."));
+        const response = await fetch(
+          `/api/users/${employerId}/workplace-photos`,
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+            body: formData,
+          }
+        );
 
-              reader.readAsDataURL(file);
-            })
-        )
-      );
+        const data = await response.json();
 
-      setWorkplacePhotos((previous) => {
-        const updatedPhotos = [...previous, ...newPhotos];
-
-        try {
-          localStorage.setItem(
-            "workflex_workplace_photos",
-            JSON.stringify(updatedPhotos)
-          );
-          return updatedPhotos;
-        } catch {
-          alert(
-            "Browser storage is full. Please remove some photos and try again."
-          );
-          return previous;
+        if (!response.ok) {
+          throw new Error(data.message || "Photo upload failed.");
         }
-      });
+
+        setWorkplacePhotos(data.workplacePhotos || []);
+
+        setCurrentUser((previous) => ({
+          ...previous,
+          workplacePhotos: data.workplacePhotos || [],
+        }));
+      }
+
+      alert("Workplace photos uploaded successfully!");
     } catch (error) {
       console.error("Photo upload error:", error);
-      alert("Unable to upload photos. Please try again.");
+      alert(error.message || "Unable to upload photos.");
+    } finally {
+      setUploading(false);
     }
   };
 
-  const removePhoto = (photoId) => {
-    setWorkplacePhotos((previous) => {
-      const updatedPhotos = previous.filter(
-        (photo, index) =>
-          (photo.id || String(index)) !== photoId
+  // Delete photo from Cloudinary and MongoDB
+  const removePhoto = async (photoId) => {
+    if (!token) {
+      alert("Please login again.");
+      return;
+    }
+
+    if (!window.confirm("Are you sure you want to delete this photo?")) {
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `/api/users/${employerId}/workplace-photos/${photoId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
 
-      localStorage.setItem(
-        "workflex_workplace_photos",
-        JSON.stringify(updatedPhotos)
-      );
+      const data = await response.json();
 
-      return updatedPhotos;
-    });
+      if (!response.ok) {
+        throw new Error(data.message || "Unable to delete photo.");
+      }
+
+      setWorkplacePhotos(data.workplacePhotos || []);
+
+      setCurrentUser((previous) => ({
+        ...previous,
+        workplacePhotos: data.workplacePhotos || [],
+      }));
+    } catch (error) {
+      console.error("Photo deletion error:", error);
+      alert(error.message || "Unable to delete photo.");
+    }
   };
 
   return (
@@ -204,6 +243,7 @@ function WorkplacePage() {
           </div>
         </div>
 
+        {/* Workplace Location */}
         <div className="dashboard-section workplace-location-card">
           <div className="workplace-heading">
             <div className="workplace-icon">
@@ -221,47 +261,78 @@ function WorkplacePage() {
             </div>
           </div>
 
-          <div className="settings-option">
-            <label htmlFor="workplace-location">
-              Workplace address
-            </label>
+          {isEditingLocation ? (
+            <>
+              <div className="settings-option">
+                <label htmlFor="workplace-location">
+                  Workplace address
+                </label>
 
-            <input
-              id="workplace-location"
-              type="text"
-              value={location}
-              onChange={(event) => setLocation(event.target.value)}
-              placeholder="Enter city, area, and workplace address"
-            />
-          </div>
+                <input
+                  id="workplace-location"
+                  type="text"
+                  value={location}
+                  onChange={(event) => setLocation(event.target.value)}
+                  placeholder="Enter city, area, and workplace address"
+                />
+              </div>
 
-          <div className="workplace-address">
-            <MapPin size={18} />
-            <span>{location || "No workplace location saved"}</span>
-          </div>
+              <div className="workplace-actions">
+                <button
+                  type="button"
+                  className="dashboard-primary-btn"
+                  onClick={saveLocation}
+                  disabled={saving}
+                >
+                  <Save size={17} />
+                  {saving ? "Saving..." : "Save Location"}
+                </button>
 
-          <div className="workplace-actions">
-            <button
-              type="button"
-              className="dashboard-primary-btn"
-              onClick={saveLocation}
-              disabled={saving}
-            >
-              <Save size={17} />
-              {saving ? "Saving..." : "Save Location"}
-            </button>
+                {currentUser?.location && (
+                  <button
+                    type="button"
+                    className="dashboard-outline-btn"
+                    onClick={() => {
+                      setLocation(currentUser.location);
+                      setIsEditingLocation(false);
+                    }}
+                  >
+                    Cancel
+                  </button>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="workplace-address">
+                <MapPin size={18} />
+                <span>{location}</span>
+              </div>
 
-            <button
-              type="button"
-              className="dashboard-outline-btn"
-              onClick={openGoogleMaps}
-            >
-              <Navigation size={17} />
-              Open in Google Maps
-            </button>
-          </div>
+              <div className="workplace-actions">
+                <button
+                  type="button"
+                  className="dashboard-outline-btn"
+                  onClick={openGoogleMaps}
+                >
+                  <Navigation size={17} />
+                  Open in Google Maps
+                </button>
+
+                <button
+                  type="button"
+                  className="dashboard-outline-btn"
+                  onClick={() => setIsEditingLocation(true)}
+                >
+                  <Pencil size={17} />
+                  Edit Location
+                </button>
+              </div>
+            </>
+          )}
         </div>
 
+        {/* Workplace Photos */}
         <div className="dashboard-section">
           <div className="section-heading-left">
             <div>
@@ -272,15 +343,22 @@ function WorkplacePage() {
               </p>
             </div>
 
-            <label className="dashboard-outline-btn">
+            <label
+              className="dashboard-outline-btn"
+              style={{
+                opacity: uploading ? 0.6 : 1,
+                cursor: uploading ? "not-allowed" : "pointer",
+              }}
+            >
               <Camera size={17} />
-              Upload Photos
+              {uploading ? "Uploading..." : "Upload Photos"}
 
               <input
                 type="file"
                 accept="image/*"
                 multiple
                 hidden
+                disabled={uploading}
                 onChange={uploadPhotos}
               />
             </label>
@@ -288,45 +366,41 @@ function WorkplacePage() {
 
           <div className="workplace-photo-grid">
             {workplacePhotos.length > 0 ? (
-              workplacePhotos.map((photo, index) => {
-                const photoId = photo.id || String(index);
+              workplacePhotos.map((photo, index) => (
+                <div
+                  className="workplace-photo-placeholder"
+                  key={photo._id || photo.publicId || index}
+                  style={{ position: "relative" }}
+                >
+                  <img
+                    src={photo.url}
+                    alt={`Workplace ${index + 1}`}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      borderRadius: "12px",
+                    }}
+                  />
 
-                return (
-                  <div
-                    className="workplace-photo-placeholder"
-                    key={photoId}
-                    style={{ position: "relative" }}
+                  <button
+                    type="button"
+                    title="Remove photo"
+                    onClick={() => removePhoto(photo._id)}
+                    style={{
+                      position: "absolute",
+                      top: "8px",
+                      right: "8px",
+                      border: "none",
+                      borderRadius: "50%",
+                      padding: "8px",
+                      cursor: "pointer",
+                    }}
                   >
-                    <img
-                      src={photo.url}
-                      alt={photo.name || "Workplace"}
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        borderRadius: "12px",
-                      }}
-                    />
-
-                    <button
-                      type="button"
-                      title="Remove photo"
-                      onClick={() => removePhoto(photoId)}
-                      style={{
-                        position: "absolute",
-                        top: "8px",
-                        right: "8px",
-                        border: "none",
-                        borderRadius: "50%",
-                        padding: "8px",
-                        cursor: "pointer",
-                      }}
-                    >
-                      <Trash2 size={16} />
-                    </button>
-                  </div>
-                );
-              })
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              ))
             ) : (
               <>
                 <div className="workplace-photo-placeholder">

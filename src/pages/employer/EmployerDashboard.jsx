@@ -46,9 +46,17 @@ function EmployerDashboard() {
           `/api/reviews/employer/${employerId}`,
         ];
 
-        const responses = await Promise.all(
-          endpoints.map((url) => fetch(url))
-        );
+      const token = localStorage.getItem("workflex_token");
+
+const responses = await Promise.all(
+  endpoints.map((url) =>
+    fetch(url, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+  )
+);
 
         const results = await Promise.all(
           responses.map(async (response) =>

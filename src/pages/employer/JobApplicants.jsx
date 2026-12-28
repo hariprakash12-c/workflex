@@ -296,6 +296,8 @@ function JobApplicants() {
 
     const selectedApplication = {
       ...application,
+      jobId: getId(application.jobId),
+employerId: getId(application.employerId),
       workerId: {
         ...(typeof application.workerId === "object"
           ? application.workerId
@@ -317,6 +319,7 @@ function JobApplicants() {
           application.workerLocation ||
           "",
         phoneVerified: worker?.phoneVerified || false,
+        profilePhoto: worker?.profilePhoto || application.workerId?.profilePhoto || "",
       },
     };
 
@@ -389,9 +392,24 @@ function JobApplicants() {
                   className="applicant-card"
                   key={applicationId}
                 >
-                  <div className="applicant-avatar">
-                    <User size={24} />
-                  </div>
+                <div className="applicant-avatar">
+  {(
+    typeof application.workerId?.profilePhoto === "string"
+      ? application.workerId.profilePhoto
+      : application.workerId?.profilePhoto?.url
+  ) ? (
+    <img
+      src={
+        typeof application.workerId?.profilePhoto === "string"
+          ? application.workerId.profilePhoto
+          : application.workerId.profilePhoto.url
+      }
+      alt="Worker profile"
+    />
+  ) : (
+    <User size={24} />
+  )}
+</div>
 
                   <div className="applicant-info">
                     <h3>{workerName}</h3>

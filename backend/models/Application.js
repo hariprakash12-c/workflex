@@ -8,6 +8,11 @@ const applicationSchema = new mongoose.Schema(
       ref: "Job",
       required: true,
     },
+    jobTitle: {
+  type: String,
+  default: "",
+  trim: true,
+},
 
     workerId: {
       type: mongoose.Schema.Types.ObjectId,

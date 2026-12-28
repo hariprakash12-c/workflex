@@ -3725,3 +3725,1869 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =========================================
+   WORKFLEX - EMPLOYER TRUST CENTER
+   UI IMPROVEMENTS
+========================================= */
+
+/* Trust score main card */
+.trust-main-card {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: center;
+  gap: 35px;
+  padding: 30px;
+}
+
+/* Circular trust score */
+.trust-score-circle {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  position: relative;
+  flex-shrink: 0;
+
+  background: conic-gradient(
+    var(--primary) 0deg,
+    var(--primary) calc(var(--trust-progress, 75) * 3.6deg),
+    #e2e8f0 calc(var(--trust-progress, 75) * 3.6deg),
+    #e2e8f0 360deg
+  );
+
+  border-radius: 50%;
+}
+
+/* Inner circle */
+.trust-score-circle::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  background: var(--surface);
+  border-radius: 50%;
+}
+
+.trust-score-circle > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shield icon */
+.trust-score-circle svg {
+  color: var(--primary);
+  width: 27px;
+  height: 27px;
+}
+
+/* Score number */
+.trust-score-circle strong {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--dark);
+}
+
+/* Score label */
+.trust-score-circle span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Trust information */
+.trust-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.trust-details h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.trust-details p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 0.94rem;
+}
+
+/* Average rating */
+.trust-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.trust-rating svg {
+  color: #f59e0b;
+}
+
+/* Trust factor list */
+.trust-factor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Individual trust factor */
+.trust-factor {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 20px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.trust-factor:last-child {
+  border-bottom: none;
+}
+
+/* Factor icons */
+.trust-factor > svg {
+  width: 21px;
+  height: 21px;
+  color: var(--primary);
+  justify-self: center;
+}
+
+.trust-factor > div {
+  min-width: 0;
+}
+
+.trust-factor strong {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--dark);
+  font-size: 0.95rem;
+}
+
+.trust-factor p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+
+.trust-factor small {
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  .trust-main-card {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 20px;
+  }
+
+  .trust-score-circle {
+    width: 145px;
+    height: 145px;
+  }
+
+  .trust-details {
+    text-align: center;
+    align-items: center;
+  }
+
+  .trust-rating {
+    justify-content: center;
+  }
+
+  .trust-factor {
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 16px 4px;
+    gap: 10px;
+  }
+}
+
+/* ==========================================
+   WORKFLEX - EMPLOYER COMPANY REPORTS
+========================================== */
+
+/* Report summary card */
+.report-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+/* Individual summary item */
+.report-summary > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-summary > div:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Summary icons */
+.report-summary > div svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+/* Summary numbers */
+.report-summary > div strong {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+/* Summary labels */
+.report-summary > div span {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Report list container */
+.dashboard-section:has(.report-card) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Individual report card */
+.report-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.report-card:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  box-shadow: var(--shadow-md);
+}
+
+/* Report icon */
+.report-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+/* Report information */
+.report-info {
+  min-width: 0;
+}
+
+.report-info h3 {
+  margin-bottom: 8px;
+  color: var(--dark);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.report-info p {
+  margin: 5px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.report-info > span {
+  display: inline-block;
+  margin-top: 7px;
+  color: var(--dark);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+/* Report status and actions */
+.report-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Status badge */
+.report-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.report-status.resolved-status {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.report-status.reviewing {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+/* Report action buttons */
+.report-actions button {
+  min-height: 38px;
+  padding: 9px 15px;
+  color: white;
+  background: var(--primary);
+  border: none;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.report-actions button:hover:not(:disabled) {
+  background: var(--primary-dark, #1d4ed8);
+  transform: translateY(-1px);
+}
+
+.report-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .report-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .report-actions {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .report-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .report-summary > div {
+    padding: 15px;
+  }
+
+  .report-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .report-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .report-actions {
+    grid-column: auto;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .report-info h3 {
+    font-size: 1.05rem;
+  }
+}
+
+/* ==========================================
+   WORKFLEX - EMPLOYER SETTINGS PAGE
+========================================== */
+
+/* Main settings grid */
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding: 28px;
+  align-items: stretch;
+}
+
+/* Individual settings cards */
+.settings-grid > .settings-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.settings-grid > .settings-item:hover {
+  transform: translateY(-3px);
+  border-color: #bfdbfe;
+  box-shadow: var(--shadow-md);
+}
+
+/* Settings icons */
+.settings-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 14px;
+}
+
+.settings-item > div:nth-child(2) {
+  min-width: 0;
+}
+
+.settings-item h3 {
+  margin-bottom: 5px;
+  color: var(--dark);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.settings-item p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Settings buttons */
+.settings-item .dashboard-outline-btn {
+  align-self: center;
+  white-space: nowrap;
+  min-height: 42px;
+  padding: 9px 15px;
+  border-radius: 11px;
+  font-weight: 700;
+  transition: background 0.2s ease,
+              transform 0.2s ease;
+}
+
+.settings-item .dashboard-outline-btn:hover {
+  transform: translateY(-2px);
+  background: var(--primary-soft);
+}
+
+/* Notification options */
+.settings-option {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-option:last-of-type {
+  border-bottom: none;
+}
+
+.settings-option label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-option input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* Automatic save message */
+.settings-item p svg {
+  display: inline-block;
+  vertical-align: middle;
+  color: #16a34a;
+  margin-right: 4px;
+}
+
+/* Logout button */
+.settings-grid > .dashboard-primary-btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+  width: min(100%, 280px);
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 12px;
+  font-weight: 800;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+    padding: 22px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .settings-grid {
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .settings-grid > .settings-item {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 12px;
+    padding: 17px;
+  }
+
+  .settings-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .settings-item .dashboard-outline-btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .settings-grid > .dashboard-primary-btn {
+    width: 100%;
+  }
+}
+
+
+/* ==========================================
+   WORKFLEX - EMPLOYER WORKPLACE PAGE
+========================================== */
+
+/* Work location card */
+.workplace-location-card {
+  padding: 28px;
+}
+
+/* Location heading */
+.workplace-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.workplace-icon {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: white;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(79, 70, 229, 0.18);
+}
+
+.workplace-heading h2 {
+  margin: 0 0 5px;
+  color: var(--dark);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.workplace-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* Address input section */
+.workplace-location-card > .settings-option {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  align-items: center;
+  gap: 15px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.workplace-location-card > .settings-option label {
+  color: var(--dark);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.workplace-location-card > .settings-option input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  color: var(--dark);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.workplace-location-card > .settings-option input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Address preview */
+.workplace-address {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.workplace-address svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+/* Action buttons */
+.workplace-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.workplace-actions button {
+  min-height: 46px;
+  padding: 11px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.workplace-actions button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.workplace-actions button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Workplace photo section */
+.dashboard-section:has(.workplace-photo-grid) {
+  padding: 26px;
+}
+
+.dashboard-section:has(.workplace-photo-grid) .section-heading-left {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.dashboard-section:has(.workplace-photo-grid) .section-heading-left h2 {
+  color: var(--dark);
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.dashboard-section:has(.workplace-photo-grid) .section-heading-left p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Upload button */
+.dashboard-section:has(.workplace-photo-grid)
+.section-heading-left > label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 18px;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 11px;
+}
+
+/* Photo gallery */
+.workplace-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Individual photo */
+.workplace-photo-placeholder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.workplace-photo-placeholder:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.workplace-photo-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Remove photo button */
+.workplace-photo-placeholder button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #dc2626;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.workplace-photo-placeholder button:hover {
+  background: #fee2e2;
+  transform: scale(1.08);
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .workplace-photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .workplace-location-card,
+  .dashboard-section:has(.workplace-photo-grid) {
+    padding: 18px;
+  }
+
+  .workplace-heading {
+    gap: 12px;
+  }
+
+  .workplace-heading h2 {
+    font-size: 1.15rem;
+  }
+
+  .workplace-location-card > .settings-option {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .workplace-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .workplace-actions button {
+    width: 100%;
+  }
+
+  .dashboard-section:has(.workplace-photo-grid)
+  .section-heading-left {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-section:has(.workplace-photo-grid)
+  .section-heading-left > label {
+    width: 100%;
+  }
+
+  .workplace-photo-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+.dashboard-job-card .job-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.dashboard-job-card .job-salary {
+  font-size: 17px;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.dashboard-job-card .job-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   WORKFLEX - WORKER SETTINGS
+========================================== */
+
+.dashboard-page {
+  min-height: 100vh;
+  padding: 36px 24px;
+  background: var(--background);
+}
+
+.dashboard-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* PAGE HEADER */
+
+.dashboard-header {
+  margin-bottom: 32px;
+}
+
+.dashboard-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  margin-bottom: 15px;
+  color: #4f46e5;
+  background: #eef2ff;
+  border: 1px solid #e0e7ff;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.dashboard-header h1 {
+  margin: 0 0 9px;
+  color: var(--dark);
+  font-size: clamp(1.7rem, 3vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.dashboard-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+/* SETTINGS GRID */
+
+.dashboard-section.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* SETTINGS CARD */
+
+.settings-item {
+  position: relative;
+  min-width: 0;
+  min-height: 190px;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: 17px;
+  padding: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  box-shadow: 0 3px 14px rgba(15, 23, 42, 0.035);
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              transform 0.25s ease;
+}
+
+.settings-item:hover {
+  border-color: rgba(79, 70, 229, 0.25);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+  transform: translateY(-3px);
+}
+
+/* ICON */
+
+.settings-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  border-radius: 15px;
+  box-shadow: 0 5px 12px rgba(79, 70, 229, 0.18);
+}
+
+.settings-icon svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 2;
+}
+
+/* CARD CONTENT */
+
+.settings-item > div:nth-child(2) {
+  min-width: 0;
+}
+
+.settings-item h3 {
+  margin: 2px 0 9px;
+  color: var(--dark);
+  font-size: 1.02rem;
+  font-weight: 750;
+  letter-spacing: -0.2px;
+}
+
+.settings-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+/* ACCOUNT DETAILS */
+
+.settings-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border);
+}
+
+.settings-detail span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.settings-detail strong {
+  color: var(--dark);
+  font-size: 0.89rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+/* NOTIFICATION SETTINGS */
+
+.settings-notifications {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 16px;
+}
+
+.settings-notifications .settings-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 0;
+  color: var(--dark);
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.settings-notifications .settings-option:last-child {
+  border-bottom: none;
+}
+
+.settings-notifications .settings-option input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: #4f46e5;
+  cursor: pointer;
+}
+
+.settings-saved {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+  color: #16a34a;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.settings-saved svg {
+  flex-shrink: 0;
+}
+
+/* SECURITY INFORMATION */
+
+.settings-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 17px;
+  padding: 12px 13px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.settings-info svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #4f46e5;
+}
+
+/* LOGOUT CARD */
+
+.settings-item.settings-logout {
+  grid-column: 1 / -1;
+  min-height: auto;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 21px 26px;
+  background: var(--surface);
+  border-color: rgba(220, 38, 38, 0.15);
+}
+
+.settings-logout .logout-icon {
+  color: #dc2626;
+  background: #fef2f2;
+  box-shadow: none;
+}
+
+.settings-logout h3 {
+  margin-bottom: 5px;
+}
+
+.settings-logout-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 19px;
+  color: #dc2626;
+  background: #fff;
+  border: 1px solid #fecaca;
+  border-radius: 11px;
+  font-size: 0.87rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.settings-logout-btn:hover {
+  color: #fff;
+  background: #dc2626;
+  border-color: #dc2626;
+  box-shadow: 0 5px 14px rgba(220, 38, 38, 0.15);
+}
+
+/* FOCUS ACCESSIBILITY */
+
+.settings-item button:focus-visible,
+.settings-option input:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.25);
+  outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .dashboard-page {
+    padding: 28px 20px;
+  }
+
+  .dashboard-section.settings-grid {
+    gap: 17px;
+  }
+
+  .settings-item {
+    padding: 21px;
+    gap: 14px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .dashboard-page {
+    padding: 23px 15px;
+  }
+
+  .dashboard-header {
+    margin-bottom: 24px;
+  }
+
+  .dashboard-section.settings-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .settings-item {
+    min-height: auto;
+    padding: 21px;
+    border-radius: 15px;
+  }
+
+  .settings-item.settings-logout {
+    grid-column: auto;
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 13px;
+    padding: 20px;
+  }
+
+  .settings-item.settings-logout .settings-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .settings-logout-btn {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .settings-item {
+    grid-template-columns: 43px minmax(0, 1fr);
+    gap: 12px;
+    padding: 17px;
+  }
+
+  .settings-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+  }
+
+  .settings-item h3 {
+    font-size: 0.94rem;
+  }
+
+  .settings-item p {
+    font-size: 0.83rem;
+  }
+}
+
+/* ==========================================
+   SETTINGS PAGE - ALIGNMENT FIX
+========================================== */
+
+/* Main cards */
+.dashboard-section.settings-grid .settings-item {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 17px !important;
+  text-align: left !important;
+  min-height: 0;
+  padding: 25px !important;
+}
+
+/* Keep icons at the top-left */
+.dashboard-section.settings-grid .settings-icon {
+  position: static !important;
+  flex: 0 0 52px;
+  margin: 0 !important;
+}
+
+/* Card content */
+.dashboard-section.settings-grid .settings-item > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  text-align: left !important;
+}
+
+/* Headings */
+.dashboard-section.settings-grid .settings-item h3 {
+  margin: 2px 0 9px !important;
+  text-align: left !important;
+}
+
+/* Descriptions */
+.dashboard-section.settings-grid .settings-item p {
+  text-align: left !important;
+}
+
+/* Account details */
+.settings-detail {
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+/* Notification list */
+.settings-notifications {
+  width: 100%;
+}
+
+.settings-notifications .settings-option {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  width: 100%;
+  text-align: left !important;
+}
+
+.settings-notifications .settings-option input {
+  flex: 0 0 17px;
+  margin: 0 !important;
+}
+
+.settings-notifications .settings-option span {
+  flex: 1;
+  text-align: left !important;
+}
+
+/* Saved message */
+.settings-saved {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+/* Information messages */
+.settings-info {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+/* Logout card */
+.dashboard-section.settings-grid .settings-item.settings-logout {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.settings-logout-btn {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .dashboard-section.settings-grid .settings-item {
+    padding: 20px !important;
+    gap: 13px !important;
+  }
+
+  .dashboard-section.settings-grid .settings-icon {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .dashboard-section.settings-grid .settings-item.settings-logout {
+    flex-wrap: wrap;
+  }
+
+  .settings-logout-btn {
+    margin-left: 59px;
+  }
+}
+.job-company-icon {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.company-profile-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.company-workplace-photos {
+  margin-top: 28px;
+}
+
+
+.company-workplace-photos h3 {
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.workplace-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.workplace-photo {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+
+/* Company Information Grid */
+.company-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.company-info-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 18px;
+  background: #f8faff;
+  border: 1px solid #e8edf5;
+  border-radius: 14px;
+  transition: all 0.25s ease;
+}
+
+.company-info-item:hover {
+  border-color: #b9c8f5;
+  background: #f3f6ff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(35, 55, 100, 0.06);
+}
+
+.company-info-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #e9efff;
+  color: #4263c7;
+}
+
+.company-info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.company-info-content span {
+  color: #788397;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.company-info-content strong {
+  color: #25324a;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* Company Heading */
+.company-heading-info h2 {
+  margin-bottom: 5px;
+}
+
+/* Workplace Section */
+.company-workplace-photos {
+  margin-top: 32px;
+}
+
+.company-workplace-photos h3 {
+  margin-bottom: 6px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #202c43;
+}
+
+.company-section-description {
+  margin-bottom: 18px;
+  color: #7b8495;
+  font-size: 13px;
+}
+
+.workplace-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.workplace-photo {
+  width: 100%;
+  height: 170px;
+  display: block;
+  object-fit: cover;
+  border-radius: 13px;
+  border: 1px solid #e5eaf2;
+  transition: transform 0.25s ease;
+}
+
+.workplace-photo:hover {
+  transform: scale(1.02);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .company-info-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .company-info-item {
+    padding: 15px;
+  }
+
+  .workplace-photos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .workplace-photo {
+    height: 130px;
+  }
+}
+.job-details-top {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.company-heading-info {
+  margin: 0;
+  padding: 0;
+}
+
+/* ================================
+   APPLICANT DETAILS PAGE
+================================ */
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+/* Main Cards */
+.dashboard-section {
+  background: #ffffff;
+  border: 1px solid #e8ecf4;
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 20px rgba(30, 41, 59, 0.045);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.dashboard-section:hover {
+  box-shadow: 0 9px 26px rgba(30, 41, 59, 0.075);
+}
+
+/* Section Headings */
+.dashboard-section h2,
+.dashboard-section h3 {
+  color: #172554;
+  font-weight: 700;
+  margin: 0 0 22px;
+  letter-spacing: -0.3px;
+}
+
+/* ================================
+   PROFILE CARD
+================================ */
+
+.profile-main-card {
+  text-align: center;
+  padding: 34px 28px;
+}
+
+.profile-main-card h2 {
+  font-size: 25px;
+  margin: 18px 0 8px;
+  color: #172554;
+}
+
+.profile-avatar {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #dbeafe, #ede9fe);
+  border: 4px solid #eef2ff;
+  box-shadow: 0 5px 16px rgba(79, 70, 229, 0.12);
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.profile-role {
+  display: inline-block;
+  color: #4f46e5;
+  background: #eef2ff;
+  padding: 7px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 5px 0 12px;
+}
+
+.profile-location {
+  color: #64748b;
+  font-size: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0;
+}
+
+.profile-rating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 15px;
+  color: #d97706;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ================================
+   TRUST INFORMATION
+================================ */
+
+.profile-trust-card {
+  background: linear-gradient(135deg, #f5f7ff, #f8faff);
+  border: 1px solid #e4e9ff;
+  border-radius: 14px;
+  padding: 22px;
+  margin-top: 8px;
+}
+
+.profile-trust-card p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+.profile-trust-card strong {
+  color: #1e293b;
+}
+
+.profile-trust-card svg {
+  color: #4f46e5;
+  vertical-align: middle;
+}
+
+.profile-trust-card h3 {
+  margin-bottom: 16px;
+}
+
+.profile-trust-card .trust-status {
+  color: #15803d;
+  font-weight: 600;
+}
+
+/* ================================
+   COMPLETED JOBS
+================================ */
+
+.profile-completed-jobs {
+  margin-top: 20px;
+  padding: 17px 20px;
+  background: #f0fdf4;
+  border: 1px solid #dcfce7;
+  border-radius: 12px;
+}
+
+.profile-completed-jobs p {
+  margin: 0;
+  color: #166534;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ================================
+   APPLICATION DETAILS
+================================ */
+
+.applicant-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.applicant-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 18px;
+  background: #f8fafc;
+  border: 1px solid #edf0f5;
+  border-radius: 13px;
+  transition: all 0.2s ease;
+}
+
+.applicant-detail-item:hover {
+  background: #f1f5ff;
+  border-color: #dbe4ff;
+  transform: translateY(-2px);
+}
+
+.applicant-detail-item svg {
+  flex-shrink: 0;
+  color: #4f46e5;
+  width: 20px;
+  height: 20px;
+}
+
+.applicant-detail-item p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.applicant-detail-item strong {
+  display: block;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+/* ================================
+   WORKER REVIEW CARD
+================================ */
+
+.worker-review-card {
+  margin-top: 25px;
+}
+
+.worker-review-card p {
+  color: #64748b;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.worker-review-card svg {
+  color: #f59e0b;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .dashboard-section {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-layout {
+    margin-top: 16px;
+  }
+
+  .dashboard-section {
+    padding: 19px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+  }
+
+  .profile-main-card {
+    padding: 26px 18px;
+  }
+
+  .profile-main-card h2 {
+    font-size: 21px;
+  }
+
+  .profile-avatar {
+    width: 95px;
+    height: 95px;
+  }
+
+  .dashboard-section h2,
+  .dashboard-section h3 {
+    font-size: 18px;
+    margin-bottom: 17px;
+  }
+
+  .profile-trust-card {
+    padding: 17px;
+  }
+
+  .applicant-detail-list {
+    gap: 11px;
+  }
+
+  .applicant-detail-item {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .applicant-detail-item strong {
+    font-size: 13px;
+  }
+}
+
+
+.view-location-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
+  transition: all 0.25s ease;
+}
+
+.view-location-btn:hover {
+  background: linear-gradient(135deg, #4338ca, #4f46e5);
+  box-shadow: 0 7px 17px rgba(79, 70, 229, 0.32);
+  transform: translateY(-2px);
+}
+
+.view-location-btn:active {
+  transform: translateY(0);
+}
+
+.view-location-btn svg {
+  flex-shrink: 0;
+}

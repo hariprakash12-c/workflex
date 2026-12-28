@@ -32,7 +32,11 @@ function JobRecommendations() {
 
     const response = await jobApi.getAllJobs();
 
-     const jobList = response.data.jobs || response.data;
+     const jobList = Array.isArray(response)
+  ? response
+  : Array.isArray(response?.jobs)
+    ? response.jobs
+    : [];
 
       const workerProfile = currentUser || {};
 
@@ -58,7 +62,7 @@ function JobRecommendations() {
         setLoading(true);
         setError("");
 
-        const response = await getJobs();
+       const response = await jobApi.getAllJobs();
 
         const jobList = Array.isArray(response)
           ? response

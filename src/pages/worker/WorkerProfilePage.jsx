@@ -128,52 +128,61 @@ function WorkerProfilePage() {
     }
   };
 
-  const handlePhotoChange = (event) => {
-    const file = event.target.files?.[0];
+ const handlePhotoChange = async (event) => {
+  const file = event.target.files[0];
 
-    if (!file) return;
+  if (!file) return;
 
-    setError("");
-    setMessage("");
+  if (!file.type.startsWith("image/")) {
+    alert("Please select a valid image.");
+    return;
+  }
 
-    if (!file.type.startsWith("image/")) {
-      setError("Please select a valid image.");
-      event.target.value = "";
-      return;
-    }
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Image size should be less than 5 MB.");
+    return;
+  }
 
-    if (file.size > 1.5 * 1024 * 1024) {
-      setError("Please choose an image smaller than 1.5 MB.");
-      event.target.value = "";
-      return;
-    }
+  try {
+    const userId = currentUser?._id || currentUser?.id;
+    const token = localStorage.getItem("workflex_token");
 
-    const reader = new FileReader();
+    const formData = new FormData();
+    formData.append("photo", file);
 
-    reader.onload = () => {
-      const photoData = reader.result;
-
-      try {
-        const updatedUser = {
-          ...currentUser,
-          profilePhoto: photoData,
-        };
-
-        saveUserLocally(updatedUser);
-        setProfilePhoto(photoData);
-        setMessage("Profile photo saved on this device.");
-      } catch {
-        setError("Could not save the photo. Please choose a smaller image.");
+    const response = await fetch(
+      `${API_URL}/users/${userId}/profile-photo`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
       }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Photo upload failed.");
+    }
+
+    const updatedUser = {
+      ...currentUser,
+      profilePhoto: data.profilePhoto.url,
     };
 
-    reader.onerror = () => {
-      setError("Unable to read the selected image.");
-    };
+    setProfilePhoto(data.profilePhoto.url);
+    saveUserLocally(updatedUser);
 
-    reader.readAsDataURL(file);
-    event.target.value = "";
-  };
+    alert("Profile photo uploaded successfully.");
+  } catch (error) {
+    console.error("Profile photo upload error:", error);
+    alert(error.message || "Failed to upload profile photo.");
+  }
+
+  event.target.value = "";
+};
 
   if (!currentUser) {
     return (
@@ -391,11 +400,17 @@ function WorkerProfilePage() {
                 </div>
               </div>
 
-              <p style={{ marginTop: "12px" }}>
-                Phone verification is not currently confirmed by the
-                backend. The profile does not mark a phone number as
-                verified based only on a browser-side demo OTP.
-              </p>
+            <p
+  style={{
+    marginTop: "12px",
+    color: currentUser?.phoneVerified ? "#15803d" : "#dc2626",
+    fontWeight: "600",
+  }}
+>
+  {currentUser?.phoneVerified
+    ? "✓ Phone number verified"
+    : "Phone number not verified"}
+</p>
             </div>
           </div>
         </div>

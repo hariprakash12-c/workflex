@@ -42,13 +42,14 @@ router.post("/", async (req, res) => {
       });
     }
 
-    const application = await Application.create({
-      jobId,
-      workerId,
-      employerId,
-      message: String(message).trim(),
-      status: "Pending",
-    });
+ const application = await Application.create({
+  jobId,
+  jobTitle: job.title,
+  workerId,
+  employerId,
+  message: String(message).trim(),
+  status: "Pending",
+});
     // Notify the company about the new application
 try {
   await Notification.create({
@@ -101,13 +102,18 @@ router.get("/employer/:employerId", async (req, res) => {
         message: "Invalid employer ID.",
       });
     }
+    const rawApplications = await Application.find({ employerId })
+  .select("_id jobId employerId workerId status");
+
+
+
 
     const applications = await Application.find({ employerId })
       .populate("jobId", "title company location")
-      .populate(
-        "workerId",
-        "name fullName gmail email phone location skills phoneVerified"
-      )
+    .populate(
+  "workerId",
+  "name fullName gmail email phone location skills phoneVerified profilePhoto"
+)
       .sort({ createdAt: -1 });
 
     const formattedApplications = applications.map((application) => {
@@ -117,7 +123,7 @@ router.get("/employer/:employerId", async (req, res) => {
 
       return {
         ...item,
-        jobTitle: job?.title || "Job title unavailable",
+       jobTitle: job?.title || item.jobTitle || "Job title unavailable",
         company: job?.company || "",
         workerName:
           worker?.name ||
@@ -239,6 +245,19 @@ router.patch("/:id/status", async (req, res) => {
 
     application.status = status;
     await application.save();
+    // Notify worker about application status update
+try {
+  await Notification.create({
+    userId: application.workerId,
+    message: `Your application for ${application.jobTitle} has been ${status.toLowerCase()}.`,
+    type: "application",
+  });
+} catch (notificationError) {
+  console.error(
+    "Failed to create worker notification:",
+    notificationError
+  );
+}
 
     return res.json({
       message: "Application status updated successfully.",

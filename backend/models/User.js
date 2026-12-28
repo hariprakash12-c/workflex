@@ -50,6 +50,45 @@ const userSchema = new mongoose.Schema(
       default: "",
       trim: true,
     },
+    workplacePhotos: {
+  type: [
+    {
+      url: {
+        type: String,
+        required: true,
+      },
+      publicId: {
+        type: String,
+        required: true,
+      },
+      uploadedAt: {
+        type: Date,
+        default: Date.now,
+      },
+    },
+  ],
+  default: [],
+},
+companyPhoto: {
+  url: {
+    type: String,
+    default: "",
+  },
+  publicId: {
+    type: String,
+    default: "",
+  },
+},
+profilePhoto: {
+  url: {
+    type: String,
+    default: "",
+  },
+  publicId: {
+    type: String,
+    default: "",
+  },
+},
 
     companyType: {
       type: String,

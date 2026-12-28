@@ -35,9 +35,31 @@ const enforceOwnership = async (req, res, next) => {
       || path.match(/^\/api\/applications\/employer\/([^/]+)$/)
       || path.match(/^\/api\/reviews\/company\/([^/]+)$/)
     );
-    const workerMatch = req.method === "GET" && path.match(/^\/api\/(?:applications|matches|worker-reviews|salary-reports)\/worker\/([^/]+)/);
+   const completedCountMatch =
+  req.method === "GET" &&
+  path.match(/^\/api\/applications\/worker\/([^/]+)\/completed-count$/);
+
+const workerMatch =
+  req.method === "GET" &&
+  path.match(/^\/api\/(?:applications|matches|worker-reviews|salary-reports)\/worker\/([^/]+)$/);
     if (employerMatch && (!isCompany || employerMatch[1] !== userId)) return forbidden();
     if (workerMatch && (!isWorker || workerMatch[1] !== userId)) return forbidden();
+    if (completedCountMatch) {
+  const requestedWorkerId = completedCountMatch[1];
+
+  if (isWorker && requestedWorkerId === userId) {
+    // Workers can view their own completed-job count.
+  } else if (isCompany) {
+    const hasApplication = await Application.exists({
+      workerId: requestedWorkerId,
+      employerId: userId,
+    });
+
+    if (!hasApplication) return forbidden();
+  } else {
+    return forbidden();
+  }
+}
     if (req.body && req.body.employerId && (!isCompany || String(req.body.employerId) !== userId)) return forbidden();
     const companyReviewRoute = path.startsWith("/api/reviews") || path.startsWith("/api/worker-reviews");
     if (req.body && req.body.workerId && !companyReviewRoute && (!isWorker || String(req.body.workerId) !== userId)) return forbidden();

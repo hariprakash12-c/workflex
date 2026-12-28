@@ -355,13 +355,26 @@ function FindJobs() {
                         </div>
                       )}
 
-                    <button
-                      type="button"
-                      className="dashboard-primary-btn"
-                      onClick={() => openJob(job)}
-                    >
-                      View Job
-                    </button>
+                   <div className="job-card-bottom-actions">
+  <button
+    type="button"
+    className="dashboard-primary-btn"
+    onClick={() => openJob(job)}
+  >
+    View Job
+  </button>
+
+  <button
+    type="button"
+    className="dashboard-outline-btn"
+    onClick={() =>
+      openJob(job, "/seeker/company-details")
+    }
+  >
+    <Building2 size={16} />
+    View Company
+  </button>
+</div>
                   </div>
                 );
               })}

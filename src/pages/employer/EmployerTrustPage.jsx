@@ -146,7 +146,10 @@ function EmployerTrustPage() {
         </div>
 
         <div className="dashboard-section trust-main-card">
-          <div className="trust-score-circle">
+          <div
+  className="trust-score-circle"
+  style={{ "--trust-progress": trustScore }}
+>
             <ShieldCheck size={32} />
             <strong>{trustScore}</strong>
             <span>Trust Score / 100</span>

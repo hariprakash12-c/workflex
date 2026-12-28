@@ -19,6 +19,7 @@ function MyApplications() {
   const [reviewRatings, setReviewRatings] = useState({});
   const [reviewComments, setReviewComments] = useState({});
   const [salaryReportValues, setSalaryReportValues] = useState({});
+  const [reportedJobIds, setReportedJobIds] = useState([]);
   const [salaryReportErrors, setSalaryReportErrors] = useState({});
   const [salaryReportSuccess, setSalaryReportSuccess] = useState({});
   const [loading, setLoading] = useState(true);
@@ -105,6 +106,25 @@ function MyApplications() {
       );
 
       setApplications(detailedApplications);
+      // Load salary reports already submitted by this worker
+try {
+  const reports = await reportApi.getWorkerReports(workerId);
+
+  const reportList = Array.isArray(reports)
+    ? reports
+    : reports.reports || [];
+
+  const reportedIds = reportList.map((report) => {
+    const job = report.jobId;
+    return String(
+      typeof job === "object" ? job?._id : job
+    );
+  });
+
+  setReportedJobIds(reportedIds);
+} catch (reportError) {
+  console.error("Unable to load salary reports:", reportError);
+}
 
       const employerIds = [
         ...new Set(
@@ -324,6 +344,11 @@ const getExistingReview = (application) => {
         ...previous,
         [application.id]: {},
       }));
+      setReportedJobIds((previous) =>
+  previous.includes(String(application.jobId))
+    ? previous
+    : [...previous, String(application.jobId)]
+);
       setSalaryReportSuccess((previous) => ({
         ...previous,
         [application.id]:
@@ -550,122 +575,115 @@ const getExistingReview = (application) => {
                       )}
                       </div>
 
-                      <div
-                        className="dashboard-section"
-                        style={{
-                          width: "100%",
-                          marginTop: "16px",
-                        }}
-                      >
-                        <form
-                          onSubmit={(event) =>
-                            submitSalaryReport(event, application)
-                          }
-                        >
-                          <h3>Report a Salary Difference</h3>
-                          <p>
-                            Report this completed job if you received less than
-                            the promised salary.
-                          </p>
+                     <div
+  className="dashboard-section"
+  style={{
+    width: "100%",
+    marginTop: "16px",
+  }}
+>
+  {reportedJobIds.includes(String(application.jobId)) ? (
+    <p role="status">
+      <CheckCircle size={16} style={{ display: "inline", marginRight: "6px" }} />
+      Salary difference report already submitted for this job.
+    </p>
+  ) : (
+    <form
+      onSubmit={(event) =>
+        submitSalaryReport(event, application)
+      }
+    >
+      <h3>Report a Salary Difference</h3>
+      <p>
+        Report this completed job if you received less than
+        the promised salary.
+      </p>
 
-                          <div
-                            style={{
-                              display: "flex",
-                              flexWrap: "wrap",
-                              gap: "12px",
-                            }}
-                          >
-                            <label>
-                              Promised salary
-                              <input
-                                type="number"
-                                min="0"
-                                step="any"
-                                required
-                                value={
-                                  salaryReportValues[application.id]
-                                    ?.promisedSalary ?? ""
-                                }
-                                onChange={(event) =>
-                                  setSalaryReportValues((previous) => ({
-                                    ...previous,
-                                    [application.id]: {
-                                      ...previous[application.id],
-                                      promisedSalary: event.target.value,
-                                    },
-                                  }))
-                                }
-                              />
-                            </label>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "12px",
+        }}
+      >
+        <label>
+          Promised salary
+          <input
+            type="number"
+            min="0"
+            step="any"
+            required
+            value={salaryReportValues[application.id]?.promisedSalary ?? ""}
+            onChange={(event) =>
+              setSalaryReportValues((previous) => ({
+                ...previous,
+                [application.id]: {
+                  ...previous[application.id],
+                  promisedSalary: event.target.value,
+                },
+              }))
+            }
+          />
+        </label>
 
-                            <label>
-                              Actual salary
-                              <input
-                                type="number"
-                                min="0"
-                                step="any"
-                                required
-                                value={
-                                  salaryReportValues[application.id]
-                                    ?.actualSalary ?? ""
-                                }
-                                onChange={(event) =>
-                                  setSalaryReportValues((previous) => ({
-                                    ...previous,
-                                    [application.id]: {
-                                      ...previous[application.id],
-                                      actualSalary: event.target.value,
-                                    },
-                                  }))
-                                }
-                              />
-                            </label>
-                          </div>
+        <label>
+          Actual salary
+          <input
+            type="number"
+            min="0"
+            step="any"
+            required
+            value={salaryReportValues[application.id]?.actualSalary ?? ""}
+            onChange={(event) =>
+              setSalaryReportValues((previous) => ({
+                ...previous,
+                [application.id]: {
+                  ...previous[application.id],
+                  actualSalary: event.target.value,
+                },
+              }))
+            }
+          />
+        </label>
+      </div>
 
-                          <label>
-                            Details (optional)
-                            <textarea
-                              rows={3}
-                              maxLength={2000}
-                              value={
-                                salaryReportValues[application.id]?.details ||
-                                ""
-                              }
-                              onChange={(event) =>
-                                setSalaryReportValues((previous) => ({
-                                  ...previous,
-                                  [application.id]: {
-                                    ...previous[application.id],
-                                    details: event.target.value,
-                                  },
-                                }))
-                              }
-                            />
-                          </label>
+      <label>
+        Details (optional)
+        <textarea
+          rows={3}
+          maxLength={2000}
+          value={salaryReportValues[application.id]?.details || ""}
+          onChange={(event) =>
+            setSalaryReportValues((previous) => ({
+              ...previous,
+              [application.id]: {
+                ...previous[application.id],
+                details: event.target.value,
+              },
+            }))
+          }
+        />
+      </label>
 
-                          {salaryReportErrors[application.id] && (
-                            <p role="alert">
-                              {salaryReportErrors[application.id]}
-                            </p>
-                          )}
-                          {salaryReportSuccess[application.id] && (
-                            <p role="status">
-                              {salaryReportSuccess[application.id]}
-                            </p>
-                          )}
+      {salaryReportErrors[application.id] && (
+        <p role="alert">{salaryReportErrors[application.id]}</p>
+      )}
 
-                          <button
-                            type="submit"
-                            disabled={
-                              Boolean(salaryReportSubmitting[application.id])
-                            }
-                          >
-                            {salaryReportSubmitting[application.id]
-                              ? "Submitting..."
-                              : "Submit Salary Report"}
-                          </button>
-                        </form>
-                      </div>
+      {salaryReportSuccess[application.id] && (
+        <p role="status">{salaryReportSuccess[application.id]}</p>
+      )}
+
+      <button
+        type="submit"
+        disabled={Boolean(salaryReportSubmitting[application.id])}
+      >
+        {salaryReportSubmitting[application.id]
+          ? "Submitting..."
+          : "Submit Salary Report"}
+      </button>
+    </form>
+  )}
+</div>
                     </>
                   )}
                 </div>

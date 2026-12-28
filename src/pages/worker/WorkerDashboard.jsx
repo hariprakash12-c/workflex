@@ -17,8 +17,10 @@ import {
   LoaderCircle,
   AlertCircle,
   Sparkles,
+  Building2,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
+import NotificationBell from "../../components/common/NotificationBell";
 
 const API_URL = "http://localhost:5000/api";
 
@@ -208,45 +210,67 @@ const navigationItems = [
     icon: Settings,
   },
 ];
+const formatSalary = (job) => {
+  const min = Number(job.minSalary || 0);
+  const max = Number(job.maxSalary || 0);
+
+  if (min && max) {
+    return `₹${min.toLocaleString("en-IN")} – ₹${max.toLocaleString("en-IN")}`;
+  }
+
+  if (min || max) {
+    return `₹${(min || max).toLocaleString("en-IN")}`;
+  }
+
+  if (job.pay) {
+    return `₹${Number(job.pay).toLocaleString("en-IN")}`;
+  }
+
+  return "Salary not specified";
+};
 
 
   return (
     <div className="dashboard-page">
       <div className="dashboard-container">
-        <div className="dashboard-header">
-          <div>
-            <span className="dashboard-badge">
-              <ShieldCheck size={15} />
-              WORKER DASHBOARD
-            </span>
+       <div className="dashboard-header">
+  <div>
+    <span className="dashboard-badge">
+      <ShieldCheck size={15} />
+      WORKER DASHBOARD
+    </span>
 
-            <h1>
-              Welcome, {currentUser?.name || "Worker"} 👋
-            </h1>
+    <h1>
+      Welcome, {currentUser?.name || "Worker"} 👋
+    </h1>
 
-            <p>
-              Find trusted short-term work opportunities that match
-              your skills.
-            </p>
-          </div>
+    <p>
+      Find trusted short-term work opportunities that match
+      your skills.
+    </p>
+  </div>
 
-          <div className="dashboard-trust">
-            <ShieldCheck size={22} />
+  <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+    <NotificationBell />
 
-            <div>
-              <strong>Trust Score</strong>
-              <span>{loading ? "..." : `${trustScore}%`}</span>
-            </div>
-          </div>
+    <div className="dashboard-trust">
+      <ShieldCheck size={22} />
 
-          <button
-            className="dashboard-logout-btn"
-            onClick={handleLogout}
-          >
-            <LogOut size={17} />
-            Logout
-          </button>
-        </div>
+      <div>
+        <strong>Trust Score</strong>
+        <span>{loading ? "..." : `${trustScore}%`}</span>
+      </div>
+    </div>
+
+    <button
+      className="dashboard-logout-btn"
+      onClick={handleLogout}
+    >
+      <LogOut size={17} />
+      Logout
+    </button>
+  </div>
+</div>
 
         <nav className="dashboard-nav">
           {navigationItems.map((item) => {
@@ -377,42 +401,67 @@ const navigationItems = [
                 </Link>
               </div>
             ) : (
-              matchedJobs.slice(0, 6).map(({ job, match }) => (
-                <div
-                  className="dashboard-job-card"
-                  key={job._id}
-                >
-                  <div className="job-card-top">
-                    <div className="job-company-icon">
-                      {job.company?.charAt(0)?.toUpperCase() || "W"}
-                    </div>
+              
+matchedJobs.slice(0, 6).map(({ job, match }) => (
+  <div
+    className="dashboard-job-card"
+    key={job._id}
+  >
+    <div className="job-card-top">
+      <div className="job-company-icon">
+        <BriefcaseBusiness size={20} />
+      </div>
 
-                    <span className="match-badge">
-                      {match?.score ?? 0}% Match
-                    </span>
-                  </div>
+      <span className="match-badge">
+        {match?.score ?? 0}% Match
+      </span>
+    </div>
 
-                  <h3>{job.title}</h3>
-                  <p>{job.company || "WorkFlex Employer"}</p>
+    <h3 className="job-card-title">
+      {job.title || "Job Opportunity"}
+    </h3>
 
-                  <div className="job-info">
-                    <span>
-                      ₹{job.pay || job.minSalary || 0}
-                    </span>
+    <div className="job-card-company">
+      <Building2 size={15} />
+      <span>Posted by</span>
+      <span className="job-company-link">
+        {job.company || "WorkFlex Employer"}
+      </span>
+    </div>
 
-                    <span>
-                      {job.location || "Location not specified"}
-                    </span>
-                  </div>
+    <div className="job-card-meta">
+      <span>
+        <MapPin size={15} />
+        {job.location || "Location not specified"}
+      </span>
 
-                  <button
-                    className="dashboard-primary-btn"
-                    onClick={() => openJob(job)}
-                  >
-                    View Job
-                  </button>
-                </div>
-              ))
+      <span>
+        <Star size={15} />
+        {job.rating || "New"}
+      </span>
+    </div>
+
+    <div className="job-card-salary">
+      {formatSalary(job)}
+    </div>
+
+    {Array.isArray(job.skills) && job.skills.length > 0 && (
+      <div className="job-card-skills">
+        {job.skills.slice(0, 4).map((skill) => (
+          <span key={skill}>{skill}</span>
+        ))}
+      </div>
+    )}
+
+    <button
+      className="dashboard-primary-btn"
+      onClick={() => openJob(job)}
+    >
+      View Job
+    </button>
+  </div>
+))
+  
             )}
           </div>
         </div>

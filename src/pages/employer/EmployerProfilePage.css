@@ -9,6 +9,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  box-sizing: border-box;
 }
 
 .company-edit-form h3 {
@@ -73,6 +74,127 @@
   width: 100%;
 }
 
+/* Company profile photo */
+.profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 15px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Company photo upload */
+.company-photo-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.company-photo-upload input[type="file"] {
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+}
+
+.company-photo-upload button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 9px;
+  background: #315ee7;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.company-photo-upload button:hover {
+  background: #244bc2;
+}
+
+.company-photo-upload button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* OTP verification section */
+.otp-verification {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.otp-verification input {
+  width: 100%;
+  max-width: 280px;
+  padding: 13px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #172554;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-align: center;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.otp-verification input:focus {
+  border-color: #315ee7;
+  box-shadow: 0 0 0 3px rgba(49, 94, 231, 0.12);
+}
+
+.otp-verification button {
+  min-height: 42px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #315ee7;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.otp-verification button:hover:not(:disabled) {
+  background: #244bc2;
+  transform: translateY(-1px);
+}
+
+.otp-verification button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.otp-verification .verify-otp-btn {
+  background: #15803d;
+}
+
+.otp-verification .verify-otp-btn:hover:not(:disabled) {
+  background: #166534;
+}
+
+.otp-verification .otp-success {
+  color: #15803d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
 @media (max-width: 600px) {
   .company-edit-form {
     padding: 16px;
@@ -83,6 +205,108 @@
   }
 
   .company-edit-actions button {
+    width: 100%;
+  }
+
+  .otp-verification input {
+    max-width: 100%;
+  }
+
+  .otp-verification button {
+    width: 100%;
+  }
+}
+
+/* Phone OTP verification layout */
+.phone-verification-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  margin: 8px 0 18px;
+  padding: 18px;
+  background: #f1f5ff;
+  border: 1px solid #dbe5ff;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.phone-verification-section label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.phone-verification-section .send-otp-btn,
+.phone-verification-section .verify-otp-btn {
+  min-width: 135px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.phone-verification-section .send-otp-btn {
+  background: #315ee7;
+}
+
+.phone-verification-section .send-otp-btn:hover {
+  background: #244bc2;
+}
+
+.phone-verification-section .verify-otp-btn {
+  background: #15803d;
+}
+
+.phone-verification-section .verify-otp-btn:hover {
+  background: #166534;
+}
+
+/* OTP receiving input */
+.phone-verification-section .otp-input {
+  width: 100%;
+  max-width: 320px;
+  height: 50px;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #172554;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-align: center;
+  box-sizing: border-box;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.phone-verification-section .otp-input:focus {
+  border-color: #315ee7;
+  box-shadow: 0 0 0 4px rgba(49, 94, 231, 0.12);
+}
+
+.phone-verification-section button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .phone-verification-section {
+    padding: 14px;
+  }
+
+  .phone-verification-section .otp-input {
+    max-width: 100%;
+  }
+
+  .phone-verification-section button {
     width: 100%;
   }
 }

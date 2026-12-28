@@ -22,6 +22,17 @@ function EmployerProfilePage() {
   const [isEditing, setIsEditing] = useState(false);
 const [saving, setSaving] = useState(false);
 const [profileMessage, setProfileMessage] = useState("");
+const [companyPhoto, setCompanyPhoto] = useState(
+  currentUser?.companyPhoto?.url || ""
+);
+const [selectedPhoto, setSelectedPhoto] = useState(null);
+const [photoPreview, setPhotoPreview] = useState("");
+const [uploadingPhoto, setUploadingPhoto] = useState(false);
+const [otp, setOtp] = useState("");
+const [otpSent, setOtpSent] = useState(false);
+const [phoneVerified, setPhoneVerified] = useState(true);
+const [sendingOtp, setSendingOtp] = useState(false);
+const [verifyingOtp, setVerifyingOtp] = useState(false);
 
 const [formData, setFormData] = useState({
   name: currentUser?.companyName || currentUser?.company || currentUser?.name || "",
@@ -84,13 +95,176 @@ const [formData, setFormData] = useState({
   const activeJobs = jobs.filter(
     (job) => job.status === "Active"
   ).length;
-  const handleProfileChange = (e) => {
+  const handlePhotoSelect = (e) => {
+  const file = e.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    setProfileMessage("Please select a valid image.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    setProfileMessage("Image size must be less than 5 MB.");
+    return;
+  }
+
+  setSelectedPhoto(file);
+  setPhotoPreview(URL.createObjectURL(file));
+  setProfileMessage("");
+};
+const handlePhotoUpload = async () => {
+  if (!selectedPhoto || !employerId) {
+    setProfileMessage("Please select a company photo.");
+    return;
+  }
+
+  setUploadingPhoto(true);
+  setProfileMessage("");
+
+  try {
+    const photoData = new FormData();
+    photoData.append("photo", selectedPhoto);
+
+    const response = await fetch(
+      `/api/users/${employerId}/company-photo`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("workflex_token")}`,
+        },
+        body: photoData,
+      }
+    );
+
+   const responseText = await response.text();
+
+let data = {};
+
+try {
+  data = responseText ? JSON.parse(responseText) : {};
+} catch {
+  throw new Error(
+    `Invalid server response. HTTP status: ${response.status}`
+  );
+}
+
+if (!response.ok) {
+  throw new Error(data.message || "Photo upload failed.");
+}
+
+    setCompanyPhoto(data.companyPhoto.url);
+    setCurrentUser((previous) => ({
+      ...previous,
+      companyPhoto: data.companyPhoto,
+    }));
+
+    const updatedUser = {
+      ...currentUser,
+      companyPhoto: data.companyPhoto,
+    };
+
+    localStorage.setItem("workflex_user", JSON.stringify(updatedUser));
+    localStorage.setItem("workflex_current_user", JSON.stringify(updatedUser));
+
+    setSelectedPhoto(null);
+    setPhotoPreview("");
+    setProfileMessage("Company photo uploaded successfully!");
+  } catch (error) {
+    setProfileMessage(error.message);
+  } finally {
+    setUploadingPhoto(false);
+  }
+};
+ const handleProfileChange = (e) => {
   const { name, value } = e.target;
 
   setFormData((previous) => ({
     ...previous,
     [name]: value,
   }));
+
+  if (name === "phone") {
+    const originalPhone = String(currentUser?.phone || "")
+      .replace(/\D/g, "")
+      .slice(-10);
+
+    const newPhone = value.replace(/\D/g, "").slice(-10);
+
+    setPhoneVerified(newPhone === originalPhone);
+    setOtpSent(false);
+    setOtp("");
+  }
+};
+const handleSendOtp = async () => {
+  const phone = formData.phone.replace(/\D/g, "").slice(-10);
+
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    setProfileMessage("Enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  setSendingOtp(true);
+  setProfileMessage("");
+
+  try {
+    const response = await fetch("/api/auth/send-phone-otp", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ phone }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Unable to send OTP.");
+    }
+
+    setOtpSent(true);
+    setPhoneVerified(false);
+    setProfileMessage("OTP sent successfully to your new phone number.");
+  } catch (error) {
+    setProfileMessage(error.message);
+  } finally {
+    setSendingOtp(false);
+  }
+};
+const handleVerifyOtp = async () => {
+  const phone = formData.phone.replace(/\D/g, "").slice(-10);
+
+  if (!/^\d{6}$/.test(otp)) {
+    setProfileMessage("Enter the valid 6-digit OTP.");
+    return;
+  }
+
+  setVerifyingOtp(true);
+  setProfileMessage("");
+
+  try {
+    const response = await fetch("/api/auth/verify-phone-otp", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ phone, otp }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "OTP verification failed.");
+    }
+
+    setPhoneVerified(true);
+    setProfileMessage("Phone number verified successfully!");
+  } catch (error) {
+    setProfileMessage(error.message);
+  } finally {
+    setVerifyingOtp(false);
+  }
 };
 
 const handleSaveProfile = async (e) => {
@@ -100,6 +274,18 @@ const handleSaveProfile = async (e) => {
     setProfileMessage("Please log in again.");
     return;
   }
+ const originalPhone = String(currentUser?.phone || "")
+  .replace(/\D/g, "")
+  .slice(-10);
+
+const newPhone = String(formData.phone || "")
+  .replace(/\D/g, "")
+  .slice(-10);
+
+if (newPhone !== originalPhone && !phoneVerified) {
+  setProfileMessage("Please verify your new phone number before saving.");
+  return;
+}
 
   setSaving(true);
   setProfileMessage("");
@@ -206,6 +392,44 @@ setIsEditing(false);
       onChange={handleProfileChange}
       required
     />
+    {!phoneVerified && (
+  <div className="phone-verification-section">
+    {!otpSent ? (
+      <button
+        type="button"
+         className="send-otp-btn"
+        onClick={handleSendOtp}
+        disabled={sendingOtp}
+      >
+        {sendingOtp ? "Sending OTP..." : "Send OTP"}
+      </button>
+    ) : (
+      <>
+        <label>Enter OTP</label>
+
+        <input
+  type="text"
+  className="otp-input"
+  value={otp}
+  onChange={(e) =>
+    setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))
+  }
+  placeholder="Enter 6-digit OTP"
+  maxLength={6}
+/>
+
+        <button
+          type="button"
+          className="verify-otp-btn"
+          onClick={handleVerifyOtp}
+          disabled={verifyingOtp}
+        >
+          {verifyingOtp ? "Verifying..." : "Verify OTP"}
+        </button>
+      </>
+    )}
+  </div>
+)}
 
     <label>Company Type</label>
     <input
@@ -242,9 +466,44 @@ setIsEditing(false);
 {profileMessage && (
   <p role="status">{profileMessage}</p>
 )}
-            <div className="profile-avatar">
-              <Building2 size={42} />
-            </div>
+        <div className="profile-avatar">
+  {photoPreview || companyPhoto ? (
+    <img
+      src={photoPreview || companyPhoto}
+      alt="Company Profile"
+    />
+  ) : (
+    <Building2 size={42} />
+  )}
+</div>
+
+<div className="company-photo-upload">
+  <input
+    type="file"
+    id="company-photo-input"
+    accept="image/*"
+    onChange={handlePhotoSelect}
+    hidden
+  />
+
+  <label
+    htmlFor="company-photo-input"
+    className="change-company-photo"
+  >
+    <Camera size={19} />
+    <span>Change Photo</span>
+  </label>
+
+  {selectedPhoto && (
+    <button
+      type="button"
+      onClick={handlePhotoUpload}
+      disabled={uploadingPhoto}
+    >
+      {uploadingPhoto ? "Uploading..." : "Save Photo"}
+    </button>
+  )}
+</div>
 
             <h2>{companyName}</h2>
 

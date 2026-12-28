@@ -3,6 +3,8 @@ const express = require("express");
 const mongoose = require("mongoose");
 const Job = require("../models/Job");
 const Application = require("../models/Application");
+const User = require("../models/User");
+const Notification = require("../models/Notification");
 
 const router = express.Router();
 
@@ -66,6 +68,20 @@ router.post("/", (req, res) => {
       status: status || "Active",
       category: category || "",
     });
+    // Notify all workers about the new job
+const workersList = await User.find({
+  role: { $in: ["Worker", "worker", "seeker"] },
+}).select("_id");
+
+if (workersList.length > 0) {
+  await Notification.insertMany(
+    workersList.map((worker) => ({
+      userId: worker._id,
+      message: `New job available: ${job.title} at ${job.company}`,
+      type: "job",
+    }))
+  );
+}
 
     return res.status(201).json({
       message: "Job posted successfully.",
@@ -150,7 +166,7 @@ router.put("/:id", async (req, res) => {
     const job = await Job.findOneAndUpdate(
       { _id: id },
       { $set: updateData },
-      { new: true, runValidators: true }
+     { returnDocument: "after", runValidators: true }
     );
 
     if (!job) {
@@ -158,6 +174,20 @@ router.put("/:id", async (req, res) => {
         message: "Job not found.",
       });
     }
+    // Notify all workers about the updated job
+const workersList = await User.find({
+  role: { $in: ["Worker", "worker", "seeker"] },
+}).select("_id");
+
+if (workersList.length > 0) {
+  await Notification.insertMany(
+    workersList.map((worker) => ({
+      userId: worker._id,
+      message: `Job updated: ${job.title} at ${job.company}`,
+      type: "job",
+    }))
+  );
+}
 
     return res.json({
       message: "Job updated successfully.",

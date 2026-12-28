@@ -27,15 +27,16 @@ router.get("/admin/all", requireAuth, requireAdmin, async (req, res) => {
 });
 
 // Worker submits a salary complaint
-router.post("/", async (req, res) => {
+router.post("/", requireAuth, async (req, res) => {
   try {
-    const {
-      jobId,
-      workerId,
-      promisedSalary,
-      actualSalary,
-      details = "",
-    } = req.body;
+   const {
+  jobId,
+  promisedSalary,
+  actualSalary,
+  details = "",
+} = req.body;
+
+const workerId = req.user._id;
 
     if (!isValidId(jobId) || !isValidId(workerId)) {
       return res.status(400).json({
@@ -85,6 +86,16 @@ router.post("/", async (req, res) => {
         message: "You can report salary differences only for completed jobs.",
       });
     }
+    const existingReport = await SalaryReport.findOne({
+  jobId,
+  workerId,
+});
+
+if (existingReport) {
+  return res.status(409).json({
+    message: "You have already submitted a salary report for this job.",
+  });
+}
 
     const report = await SalaryReport.create({
       jobId,

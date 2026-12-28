@@ -12,7 +12,7 @@ const isValidId = (id) => mongoose.Types.ObjectId.isValid(id);
 router.post("/", async (req, res) => {
   try {
     const {
-      jobId,
+      applicationId,
       employerId,
       workerId,
       rating,
@@ -20,12 +20,35 @@ router.post("/", async (req, res) => {
     } = req.body;
 
     if (
-      !isValidId(jobId) ||
+      !isValidId(applicationId) ||
       !isValidId(employerId) ||
       !isValidId(workerId)
     ) {
       return res.status(400).json({
-        message: "Valid job, company and worker IDs are required.",
+        message: "Valid application, company and worker IDs are required.",
+      });
+    }
+
+    const application = await Application.findById(applicationId);
+
+    if (!application) {
+      return res.status(404).json({
+        message: "Application not found.",
+      });
+    }
+
+    if (
+      String(application.employerId) !== String(employerId) ||
+      String(application.workerId) !== String(workerId)
+    ) {
+      return res.status(403).json({
+        message: "Application details do not match.",
+      });
+    }
+
+    if (application.status !== "Completed") {
+      return res.status(403).json({
+        message: "You can review a worker only after job completion.",
       });
     }
 
@@ -41,23 +64,10 @@ router.post("/", async (req, res) => {
       });
     }
 
-    const application = await Application.findOne({
-      jobId,
-      employerId,
-      workerId,
-      status: "Completed",
-    });
-
-    if (!application) {
-      return res.status(403).json({
-        message: "You can review a worker only after job completion.",
-      });
-    }
-
     const review = await WorkerReview.create({
-      jobId,
-      employerId,
-      workerId,
+      jobId: application.jobId,
+      employerId: application.employerId,
+      workerId: application.workerId,
       rating: numericRating,
       comment: String(comment).trim(),
     });

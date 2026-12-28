@@ -2,6 +2,8 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Job = require("../models/Job");
+const User = require("../models/User");
+const Notification = require("../models/Notification");
 
 const router = express.Router();
 
